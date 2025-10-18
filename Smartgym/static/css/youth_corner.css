@@ -1,0 +1,140 @@
+/* ===== PAGE STYLING ===== */
+body, html {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #2e2e2e;
+  text-align: center;
+}
+
+/* ===== MAIN WRAPPER WITH BORDER ===== */
+.yc-section-wrapper {
+  border: 3px solid #6c2cff;
+  border-radius: 16px;
+  padding: 30px;
+  margin: 60px auto;
+  max-width: 1100px;
+  background-color: #ffffff;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+}
+
+/* ===== SECTION CONTENT ===== */
+.yc-section h2 {
+  color: #6c2cff;
+  font-size: 2.2rem;
+  margin-bottom: 30px;
+}
+
+/* ===== IMAGE CONTAINER ===== */
+.yc-images {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-bottom: 40px;
+}
+
+/* ===== IMAGE STYLING ===== */
+.yc-img {
+  width: 240px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.yc-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== CONTENT AREA (FORM-LIKE DISPLAY) ===== */
+#yc-content {
+  background: #ffffff;
+  padding: 30px 40px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  max-width: 900px;
+  margin: 0 auto 20px auto;
+  text-align: left;
+  border: 2px solid #e0e0ff;
+}
+
+#yc-content:empty {
+  display: none;
+}
+
+#yc-content h3 {
+  color: #5321c9;
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  border-bottom: 2px dashed #ccc;
+  padding-bottom: 10px;
+}
+
+#yc-content p {
+  background: #f9f9ff;
+  padding: 15px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  margin-bottom: 30px;
+  line-height: 1.6;
+  color: #444;
+}
+
+/* ===== TABLE STYLING ===== */
+.yc-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.yc-table th,
+.yc-table td {
+  padding: 14px 20px;
+  text-align: left;
+  font-size: 1rem;
+}
+
+.yc-table th {
+  background-color: #6c2cff;
+  color: white;
+}
+
+.yc-table td {
+  background-color: #f4f4fc;
+  color: #333;
+}
+
+.yc-table tr:nth-child(even) td {
+  background-color: #ecebff;
+}
+
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 768px) {
+  .yc-img {
+    width: 180px;
+    height: 130px;
+  }
+
+  .yc-images {
+    gap: 15px;
+  }
+
+  #yc-content {
+    padding: 20px;
+  }
+
+  #yc-content h3 {
+    font-size: 1.5rem;
+  }
+
+  .yc-table th, .yc-table td {
+    font-size: 0.9rem;
+    padding: 10px 12px;
+  }
+}

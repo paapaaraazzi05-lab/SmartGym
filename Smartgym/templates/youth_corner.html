@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Youth Corner</title>
+  <link rel="stylesheet" href="{% static 'css/youth_corner.css' %}">
+</head>
+<body>
+
+  <!-- ✅ YOUTH CORNER WRAPPER WITH BORDER -->
+  <section class="yc-section-wrapper">
+    <section class="yc-section">
+      <h2>Youth Corner – Fun & Fitness for Kids</h2>
+
+      <div class="yc-images">
+        <img src="{% static 'images/YC1.jpeg' %}" alt="Play Area" class="yc-img" onclick="showYC('play')">
+        <img src="{% static 'images/YC2.webp' %}" alt="Workshop" class="yc-img" onclick="showYC('workshop')">
+        <img src="{% static 'images/YC3.jpeg' %}" alt="Sports Zone" class="yc-img" onclick="showYC('sports')">
+        <img src="{% static 'images/YC4.jpeg' %}" alt="Creative Corner" class="yc-img" onclick="showYC('creative')">
+      </div>
+
+      <div id="yc-content"></div>
+    </section>
+  </section>
+
+  <script src="{% static 'js/youth_corner.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Trainers - Gym</title>
+  <link rel="stylesheet" href="{% static 'css/trainers.css' %}">
+</head>
+<body>
+
+  <header class="header">
+    <h1>Meet Our Trainers</h1>
+  </header>
+
+  <main class="trainer-container">
+    <!-- Trainer cards -->
+    <div class="trainer-card" data-name="Trainer A" data-spec="Weight Training" data-exp="5 years" data-bio="Certified strength coach specializing in muscle building and endurance training.">
+      <img src="{% static 'images/trainer1.jpg' %}" alt="Trainer A">
+      <h2>Trainer A</h2>
+      <p>Weight Training</p>
+      <button class="view-btn">View Profile</button>
+    </div>
+
+    <div class="trainer-card" data-name="Trainer B" data-spec="Cardio & Fat Loss" data-exp="4 years" data-bio="Expert in HIIT, CrossFit, and weight loss programs with personalized diet guidance.">
+      <img src="{% static 'images/trainer2.jpg' %}" alt="Trainer B">
+      <h2>Trainer B</h2>
+      <p>Cardio & Fat Loss</p>
+      <button class="view-btn">View Profile</button>
+    </div>
+
+    <div class="trainer-card" data-name="Trainer C" data-spec="Yoga & Flexibility" data-exp="6 years" data-bio="Certified yoga instructor focusing on posture correction, flexibility, and stress relief.">
+      <img src="{% static 'images/trainer3.jpg' %}" alt="Trainer C">
+      <h2>Trainer C</h2>
+      <p>Yoga & Flexibility</p>
+      <button class="view-btn">View Profile</button>
+    </div>
+
+  </main>
+
+  <!-- Modal -->
+  <div class="modal" id="trainerModal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <img id="trainerImg" src="" alt="">
+      <h2 id="trainerName"></h2>
+      <p><strong>Specialization:</strong> <span id="trainerSpec"></span></p>
+      <p><strong>Experience:</strong> <span id="trainerExp"></span></p>
+      <p id="trainerBio"></p>
+      <button id="allotTrainerBtn" class="btn">Allot This Trainer</button>
+    </div>
+  </div>
+
+  <script src="{% static 'js/trainers.js' %}"></script>
+
+</body>
+</html>

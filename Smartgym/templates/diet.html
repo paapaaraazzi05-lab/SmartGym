@@ -1,0 +1,78 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advanced Diet Chart Planner</title>
+  <link rel="stylesheet" href="{% static 'css/diet.css' %}">
+</head>
+<body>
+  <!-- Navbar -->
+  <div id="navcontainer">
+    <nav>
+      <a href="/dashboard">SmartGym | Welcome {{name}}</a>
+      <a href="#" onclick="tab('trainers')">Trainers</a>
+      <a href="/diet/" onclick="tab('diet')">Diet</a>
+      <a href="/workouts/">Be My Trainer</a>
+      <a href="/">Logout</a>
+    </nav>
+  </div>
+
+  <header>
+    <h1>Advanced Diet Chart Planner</h1>
+    <p>Select your fitness goal, diet type, and calorie target to view personalized meal plans.</p>
+  </header>
+
+  <!-- Select Goal -->
+  <section class="goal-section">
+    <h2>Select Goal</h2>
+    <div class="goal-buttons">
+      <button onclick="showSubGoals('bulking')">Bulking</button>
+      <button onclick="showSubGoals('cutting')">Cutting</button>
+    </div>
+  </section>
+
+  <!-- Sub Goals -->
+  <section id="subGoalsSection" class="hidden">
+    <h2 id="goalTitle"></h2>
+    <div id="subGoalButtons"></div>
+  </section>
+
+  <!-- Filters -->
+  <section id="filters" class="hidden">
+    <h3>Customize Your Plan</h3>
+    <label>Diet Type:</label>
+    <select id="dietType">
+      <option value="nonveg">Non-Vegetarian</option>
+      <option value="veg">Vegetarian</option>
+      <option value="vegan">Vegan</option>
+      <option value="halal">Halal</option>
+    </select>
+
+    <label>Allergies (comma separated):</label>
+    <input type="text" id="allergies" placeholder="e.g. peanuts, dairy">
+
+    <label>Bodyweight (kg):</label>
+    <input type="number" id="bodyweight" min="40" max="150" placeholder="Enter weight">
+
+    <label>Protein Target (g/kg):</label>
+    <input type="number" id="proteinTarget" step="0.1" value="1.8">
+
+    <label>Calorie Level:</label>
+    <select id="calories"></select>
+
+    <button onclick="generatePlan()">Generate Plan</button>
+  </section>
+
+  <!-- Result -->
+  <section id="result" class="hidden">
+    <h2>Meal Plan</h2>
+    <div id="planOutput" class="fade-in"></div>
+    <button onclick="downloadCSV()">Download CSV</button>
+    <button onclick="printPlan()">Print / Save PDF</button><br><br>
+  </section>
+
+  <script src="{% static 'js/diet.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div id="container">
+    <nav>
+      <a href="/dashboard/">SmartGym | Welcome {{name}}</a>
+      <a href="#" onclick="tab('trainers')">Trainers</a>
+      <a href="/diet/" onclick="tab('Diet')">Diet</a>
+      <a href="/workouts/" >Be My Trainer</a>
+      <a href="/">Logout</a>
+    </nav>
+  </div>
+
+  <!-- Trainers Section -->
+  <div id="trainers">
+    traine
+  </div>
+
+  <!-- Schedule Section -->
+  <div id="diet" class="hide">
+    Diet
+  </div>
+
+
+  <!-- Services Section -->
+  <div class="services-section">
+
+    <!-- Personal Training -->
+    <div class="service-card">
+      <img src="{% static 'images/personal-trainer.jpeg' %}" alt="Personal Training">
+      <h3>PERSONAL TRAINING</h3>
+      <p>Personal training helps you reach your fitness goals, whether for weight loss or sports-driven performance.</p>
+      <a href="/menSection/">JOIN</a>
+    </div>
+
+    <!-- Spa -->
+    <div class="service-card">
+      <img src="{% static 'images/spa.jpeg' %}" alt="Spa">
+      <h3>SPA</h3>
+      <p>Relax in our jacuzzi, sauna, and steam room. Massage sessions available after a good workout.</p>
+      <a href="/spa/">SPA</a>
+    </div>
+
+    <!-- Youth Program -->
+    <div class="service-card">
+      <img src="{% static 'images/kids-area.jpeg' %}" alt="Youth Program">
+      <h3>YOUTH PROGRAM & KIDS CORNER</h3>
+      <p>Helping children and teens stay active and healthy while you enjoy your own workout!</p>
+      <a href="/youth_corner/">KIDS</a>
+    </div>
+
+  </div>
+
+  <script src="{% static 'js/dashboard.js' %}"></script>
+</body>
+</html>

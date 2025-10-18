@@ -1,0 +1,56 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trainer Form</title>
+  <link rel="stylesheet" href="{%static 'css/trainer_form.css'%}">
+</head>
+<body>
+  <div class="form-container">
+    <h2>Trainer Details Form</h2>
+    <form action="#" method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <label for="photo">Trainer Photo:</label>
+      <input type="file" id="photo" name="photo"  required>
+
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" placeholder="Enter trainer name" required>
+
+      <label for="certification">Certification:</label>
+      <input type="text" id="certification" name="certification" placeholder="Enter certification" required>
+
+      <label>Experience:</label>
+      <select name="experience" required>
+            <option value="">-- Select Experience --</option>
+            <option value="Less than 1 year">Less than 1 year</option>
+            <option value="1-2 years">1–2 years</option>
+            <option value="3-5 years">3–5 years</option>
+            <option value="6-10 years">6–10 years</option>
+            <option value="More than 10 years">More than 10 years</option>
+      </select>
+
+      <label for="specialization">Specialization:</label>
+      <input type="text" id="specialization" name="specialization" placeholder="Enter specialization" required>
+
+      <label for="achievements">Achievements:</label>
+      <input type="text" id="achievements" name="achievements" placeholder="Enter achievements">
+
+      <label for="contact">Contact:</label>
+      <input type="text" id="contact" name="contact" placeholder="Enter contact number" required>
+
+      <label>Availability:</label>
+      <select name="availability" required>
+            <option value="">-- Select Availability --</option>
+            <option value="Morning (6 AM - 8 AM)">Morning (6 AM – 9 AM)</option> 
+            <option value="Midday (10 AM - 12 PM)">Midday (10 AM – 1 PM)</option> 
+            <option value="Afternoon (3 PM - 5 PM)">Afternoon (2 PM – 5 PM)</option> 
+            <option value="Evening (7 PM - 9 PM)">Evening (6 PM – 9 PM)</option> 
+      </select>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+</body>
+</html>

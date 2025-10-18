@@ -1,0 +1,120 @@
+{%load static%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Gym</title>
+  <link rel="stylesheet" href="{%static 'css/style.css'%}">
+  <link rel="stylesheet" href="{%static 'css/footer.css'%}">
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <nav>
+    <a href="#home" class="hm">Home</a>
+    <a href="#features">Our Features</a>
+    <a href="/login">Login</a>
+    <a href="/register">Register</a>
+  </nav>
+
+  <header id="home">
+    <h1>YOU'VE GOT NO LIMITS</h1>
+    <button class="btn">View Schedule</button>
+  </header>
+
+  <section class="section" id="classes">
+    <div class="class-box">
+      <h2>MEN CLASSES</h2>
+      <p>Exercise classes allow your body to reflect your health on the inside and out. Stay motivated and accomplish your health goals in a fun way!</p>
+    <a class="btn">JOIN NOW</a>
+    </div>
+    <div class="class-box">
+      <h2>LADIES CLASSES</h2>
+      <p>Stay healthy from the inside out. Our classes are full of variety and energy. Get in shape and become healthier the fun way!</p>
+      <button class="btn">JOIN NOW</button>
+    </div>
+  </section>
+
+  <section class="features" id="features">
+    <div class="feature">
+    <img src="{% static '/images/personal-trainer.jpeg'%}" alt="Personal Training">
+      <h3>PERSONAL TRAINING</h3>
+      <p>Personal training helps you reach your fitness goals, whether for weight loss or sports-driven performance.</p>
+    </div>
+    <div class="feature">
+        <img src="{% static '/images/spa.jpeg'%}" alt="Spa">
+      <h3>SPA</h3>
+      <p>Relax in our jacuzzi, sauna, and steam room. Massage sessions available after a good workout.</p>
+    </div>
+    <div class="feature">
+        <img src="{% static '/images/kids-area.jpeg'%}" alt="Kids Corner">
+      <h3>YOUTH PROGRAM & KIDS CORNER</h3>
+      <p>Helping children and teens stay active and healthy while you enjoy your own workout!</p>
+    </div>
+  </section>
+
+  <section class="about-section" id="about">
+    <h2>ABOUT SMART GYM</h2>
+    <p>We're not just a gym with the latest equipment, we also provide you with various classes that will help you achieve your fitness goals.</p>
+    <div class="about-features">
+      <div class="about-feature">
+        <h4>BODY TRANSFORMATION</h4>
+        <p>Helping you achieve your weight loss and muscle goals.</p>
+      </div>
+      <div class="about-feature">
+        <h4>TRUE EXPERTISE</h4>
+        <p>Our trainers are highly qualified and know what they're doing.</p>
+      </div>
+      <div class="about-feature">
+        <h4>FLEXIBLE MEMBERSHIPS</h4>
+        <p>Various packages that suit you best.</p>
+      </div>
+      <div class="about-feature">
+        <h4>FAMILY FUN</h4>
+        <p>Something for your whole family at our branches.</p>
+      </div>
+      <div class="about-feature">
+        <h4>ALWAYS INNOVATIVE</h4>
+        <p>Top-notch classes and newest equipment.</p>
+      </div>
+      <div class="about-feature">
+        <h4>NEWEST OF THE NEW</h4>
+        <p>Fresh classes and new equipment all the time!</p>
+      </div>
+    </div>
+  </section>
+<footer>
+    <div class="footer">  
+      <div class="footer-col">
+        <h3>SMARTGYM</h3>
+        <p>Helping you achieve your fitness goals with personalized workout plans and expert guidance.</p>
+      </div>
+      <div class="footer-col">
+        <h3>Useful Links</h3>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col contact-info">
+        <h3>Contact</h3>
+        <p><i class="fa fa-phone"></i> +123-456-7890</p>
+        <p><i class="fa fa-envelope"></i> info@smartgym</p>
+        <p><i class="fa fa-location-dot"></i> 1234 Fitness St. Workout City, WC 12345</p>
+      </div>
+        <div class="social-icons">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>  
+    <div class="footer-bottom">
+      © 2025 SMARTGYM. All rights reserved.
+    </div>
+  </footer>
+</body>
+</html>

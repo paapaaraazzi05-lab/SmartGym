@@ -1,0 +1,150 @@
+ * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #000;
+      color: #fff;
+    }
+
+    nav {
+      background: #000;
+      color: white;
+      display: flex;
+      justify-content: center;
+      padding: 15px 0;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+    }
+
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    header {
+      height: 100vh;
+      background: url('your-video-placeholder.jpg') no-repeat center center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 3rem;
+    }
+
+    .btn {
+      margin-top: 20px;
+      background: #0056d2;
+      color: white;
+      padding: 10px 20px;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+    }
+
+    .section {
+      padding: 60px 20px;
+      background: #004aad;
+      display: flex;
+      justify-content: space-evenly;
+      align-items: center;
+      flex-wrap: wrap;
+      text-align: center;
+    }
+
+    .class-box {
+      width: 45%;
+      margin: 20px;
+    }
+
+    .features {
+      background: #111;
+      display: flex;
+      justify-content: space-around;
+      flex-wrap: wrap;
+    }
+
+    .feature {
+      width: 30%;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .about-section {
+      background: #1a1a1a;
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    .about-features {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .about-feature {
+      width: 30%;
+      margin: 10px;
+      padding: 20px;
+      background: #222;
+    }
+
+    @media screen and (max-width: 768px) {
+      .class-box, .feature, .about-feature {
+        width: 90%;
+      }
+    }
+   
+    .features {
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+  padding: 40px 20px;
+  background-color: #111; 
+  color: #fff;
+  flex-wrap: wrap;
+}
+
+.feature {
+  flex: 1 1 300px;
+  max-width: 350px;
+  text-align: center;
+  background-color: #1c1c1c;
+  padding: 20px;
+  border-radius: 10px;
+  transition: transform 0.3s;
+}
+
+.feature:hover {
+  transform: translateY(-5px);
+}
+
+.feature img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+.feature h3 {
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.feature p {
+  font-size: 15px;
+  line-height: 1.5;
+}

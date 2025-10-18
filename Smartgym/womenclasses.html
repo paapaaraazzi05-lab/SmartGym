@@ -1,0 +1,145 @@
+<!-- {% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Women's Membership</title>
+  <link rel="stylesheet" href="{% static 'css/classes.css' %}">
+</head>
+<body>
+  <main class="form-card">
+    <h1>Join the Gym — Women</h1>
+
+    <form id="joinFormWomen" method="post" action="{% url 'womenclasses' %}">
+      {% csrf_token %}
+
+      <label>Joining Date
+        <input type="date" name="joining_date" id="joining_date_women" required>
+      </label>
+
+      <label>Membership Start
+        <input type="date" name="membership_start" id="membership_start_women" required>
+      </label>
+
+      <label>Membership Plan
+        <select name="membership_plan" id="plan_women" required>
+          <option value="">-- Choose plan --</option>
+          <option value="1m" data-months="1">1 Month</option>
+          <option value="3m" data-months="3">3 Months</option>
+          <option value="6m" data-months="6">6 Months</option>
+          <option value="12m" data-months="12">12 Months</option>
+        </select>
+      </label>
+
+      <label>Membership End
+        <input type="date" name="membership_end" id="membership_end_women" required readonly>
+      </label>
+      
+      <label>Full Name
+        <input type="text" name="name" required>
+      </label>
+
+      <label>Mobile Number
+        <input type="tel" name="mobile_number" pattern="[0-9]{10}" maxlength="10" required placeholder="0000000000">
+      </label>
+
+      <label>Age
+        <input type="number" name="age" min="12" max="120" required>
+      </label>
+
+      <label>Gender
+        <input type="text" name="gender" value="Male" readonly>
+      </label>
+
+      <label>Grace Period (days)
+        <input type="number" name="grace_period" id="grace_women" min="0" value="0" required readonly>
+      </label>
+
+      <label>Payment (₹)
+        <input type="number" name="payment" id="payment_women" step="0.01" min="0" required>
+      </label>
+
+      <label>Trainer (choose or type custom)
+        <select id="trainer_select_women">
+          <option value="None">No Trainer</option>
+          <option value="Trainer A">Trainer A</option>
+          <option value="Trainer B">Trainer B</option>
+          <option value="Trainer C">Trainer C</option>
+          <option value="Other">Other (type below)</option>
+        </select>
+        <input type="text" id="trainer_custom_women" placeholder="Type trainer name if Other (optional)">
+        <input type="hidden" name="trainer" id="trainer_hidden_women" value="None">
+      </label>
+
+      <div class="actions">
+        <input type="submit" class="btn" value="Submit & Proceed">
+        <a class="btn-ghost" href="{% url 'womenclasses' %}">Reset</a>
+      </div>
+
+      <p class="note">All fields required. Payment shown is a sample — integrate gateway to collect real payments.</p>
+    </form>
+  </main>
+
+  <script>
+
+    function addMonthsToISO(dateStr, months) {
+      const d = new Date(dateStr + 'T00:00:00');
+      const day = d.getDate();
+      d.setMonth(d.getMonth() + months);
+      if (d.getDate() !== day) d.setDate(0);
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      return `${yyyy}-${mm}-${dd}`;
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      const todayISO = new Date().toISOString().slice(0,10);
+
+      const joining = document.getElementById('joining_date_women');
+      const start = document.getElementById('membership_start_women');
+      const plan = document.getElementById('plan_women');
+      const end = document.getElementById('membership_end_women');
+      const grace = document.getElementById('grace_women');
+      const payment = document.getElementById('payment_women');
+
+      const trainerSel = document.getElementById('trainer_select_women');
+      const trainerCustom = document.getElementById('trainer_custom_women');
+      const trainerHidden = document.getElementById('trainer_hidden_women');
+
+      const priceMap = { '1m': 1200, '3m': 3200, '6m': 5800, '12m': 11000 };
+
+      joining.value = todayISO;
+      start.value = todayISO;
+
+      function updateFromPlan() {
+        const months = parseInt(plan.options[plan.selectedIndex]?.dataset?.months || 0, 10);
+        if (!months) {
+          end.value = '';
+          grace.value = 0;
+          payment.value = '';
+          return;
+        }
+        end.value = addMonthsToISO(start.value, months);
+        grace.value = (months >= 6) ? 5 : 0;
+        payment.value = priceMap[plan.value] !== undefined ? priceMap[plan.value] : '';
+      }
+
+      plan.addEventListener('change', updateFromPlan);
+      start.addEventListener('change', updateFromPlan);
+      updateFromPlan();
+
+      const form = document.getElementById('joinFormWomen');
+      form.addEventListener('submit', function(e){
+        const custom = trainerCustom.value.trim();
+        trainerHidden.value = custom ? custom : trainerSel.value;
+        if (!end.value) {
+          e.preventDefault();
+          alert('Please choose a membership plan so membership end can be calculated.');
+        }
+      });
+    });
+  </script>
+</body>
+</html> -->

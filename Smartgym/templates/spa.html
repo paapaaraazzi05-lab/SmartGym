@@ -1,0 +1,62 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SPA Timings</title>
+  <link rel="stylesheet" href="{% static 'css/spa.css' %}">
+</head>
+<body>
+
+  <section class="spa-section">
+    <h2>SPA Timings</h2>
+
+    <div class="spa-images">
+      <img src="{% static 'images/spa1.jpg' %}" alt="SPA Boys" class="spa-img" onclick="showTimings('boys')">
+      <img src="{% static 'images/spa2.jpg' %}" alt="SPA Girls" class="spa-img" onclick="showTimings('girls')">
+    </div>
+
+    <div id="spa-timings">
+      <!-- Timings table will appear here -->
+    </div>
+  </section>
+
+  <script>
+    const spaTimingsDiv = document.getElementById('spa-timings');
+
+    const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+    const timings = {
+      boys: {
+        days: ['Monday', 'Wednesday', 'Friday'],
+        hours: '6:00 AM - 10:00 PM'
+      },
+      girls: {
+        days: ['Tuesday', 'Thursday', 'Saturday'],
+        hours: '6:00 AM - 10:00 PM'
+      }
+    };
+
+    function showTimings(gender) {
+      const selected = timings[gender];
+      
+      let html = `<h3>${gender.charAt(0).toUpperCase() + gender.slice(1)} SPA Timings</h3>`;
+      html += `<table class="spa-table">
+                <tr><th>Day</th><th>Timings</th></tr>`;
+      
+      days.forEach(day => {
+        if (selected.days.includes(day)) {
+          html += `<tr><td>${day}</td><td>${selected.hours}</td></tr>`;
+        } else {
+          html += `<tr><td>${day}</td><td>Closed</td></tr>`;
+        }
+      });
+
+      html += `</table>`;
+
+      spaTimingsDiv.innerHTML = html;
+    }
+  </script>
+</body>
+</html>

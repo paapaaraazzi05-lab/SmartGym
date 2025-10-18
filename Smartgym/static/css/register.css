@@ -1,0 +1,151 @@
+/* Reset default margins/paddings */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Background styling */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  /* background: linear-gradient(135deg, #ff512f, #dd2476); */
+  background: linear-gradient(135deg, #2193b0, #6dd5ed); /* Blue gradient */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Form container */
+.form-container {
+  width: 100%;
+  max-width: 450px;
+  background: #fff;
+  padding: 35px;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Heading */
+.form-box h2 {
+  text-align: center;
+  margin-bottom: 25px;
+  font-size: 26px;
+  color: #333;
+  letter-spacing: 1px;
+}
+
+/* Input groups */
+.input-group {
+  margin-bottom: 18px;
+  display: flex;
+}
+
+.input-group label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #444;
+  font-size: 14px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+.input-group input:focus {
+  border-color: #31c2dc;
+  outline: none;
+  box-shadow: 0 0 8px rgba(57, 216, 244, 0.3);
+}
+
+.gender-group {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+     display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+    font-size: 14px;
+    color: #444;
+    margin-bottom: 10px;
+}
+.gender-group label {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: inline-block;
+    margin-left: 10px;
+}
+input[type="radio"] {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 14px;
+  /* background: linear-gradient(45deg, #ff512f, #dd2476); */
+  background: linear-gradient(45deg, #2193b0, #6dd5ed); /* Blue gradient */
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  /* background: linear-gradient(45deg, #dd2476, #ff512f); */
+  background: linear-gradient(45deg, #6dd5ed, #2193b0); /* Hover effect */
+  transform: translateY(-2px);
+}
+
+/* Redirect text */
+.redirect-text {
+  text-align: center;
+  margin-top: 18px;
+  color: #555;
+  font-size: 14px;
+}
+
+.redirect-text a {
+  color:#2193b0;
+  /* color: #dd2476; */
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.redirect-text a:hover {
+  text-decoration: underline;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive */
+@media (max-width: 500px) {
+  .form-container {
+    padding: 25px;
+  }
+  .form-box h2 {
+    font-size: 22px;
+  }
+  button {
+    font-size: 15px;
+  }
+}
+
+
+

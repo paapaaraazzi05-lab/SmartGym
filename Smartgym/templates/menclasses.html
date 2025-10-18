@@ -1,0 +1,94 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Men's Membership</title>
+  <link rel="stylesheet" href="{% static 'css/menclasses.css' %}">
+</head>
+<body>
+
+  <main class="form-card">
+    <h1>Join the Gym</h1>
+
+    <form id="joinFormMen" method="POST" action="/menclasses/">
+      {% csrf_token %}
+
+      <div class="form-grid">
+        <label>Membership Start
+          <input type="date" name="membership_start" id="membership_start_men" required>
+        </label>
+
+        <label>Membership Plan
+          <select name="membership_plan" id="plan_men" required>
+            <option value="">-- Choose plan --</option>
+            <option value="1m" data-months="1">1 Month</option>
+            <option value="3m" data-months="3">3 Months</option>
+            <option value="6m" data-months="6">6 Months</option>
+            <option value="12m" data-months="12">12 Months</option>
+          </select>
+        </label>
+
+        <label>Membership End
+          <input type="date" name="membership_end" id="membership_end_men" readonly required>
+        </label>
+
+        <label>Full Name
+          <input type="text" id="name_men" name="name" required>
+        </label>
+
+        <label>Mobile Number
+          <input type="tel" id="mobile_men" name="mobile_number" pattern="[0-9]{10}" maxlength="10" placeholder="0000000000">
+        </label>
+
+        <label>Age
+          <input type="number" id="age_men" name="age" min="12" max="120">
+        </label>
+
+        <label>Gender
+          <select name="gender" id="gender_men">
+            <option value="">--Select--</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Other">Other</option>
+          </select>
+        </label>
+
+        <label>Grace Period (days)
+          <input type="number" name="grace_period" id="grace_men" min="0" value="0" readonly>
+        </label>
+
+        <label>Price (₹)
+          <input type="number" name="payment" id="payment_men" step="0.01" min="0">
+        </label>
+
+        <label>Payment Mode
+          <input type="text" name="payment_mode" id="payment_mode" value="Cash" readonly>
+        </label>
+
+        <label>Trainer
+          <select id="trainer_select_men">
+            <option value="None">No Trainer</option>
+            <option value="Trainer A">Trainer A</option>
+            <option value="Trainer B">Trainer B</option>
+            <option value="Trainer C">Trainer C</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions">
+        <input type="submit" class="btn" value="Submit & Proceed">
+        <button type="button" id="backDashboard" class="btn">Back to Dashboard</button>
+        <button type="button" id="generatePDF" class="btn" disabled>Generate PDF</button>
+      </div>
+
+      <p class="note">All fields required. Payment shown is a sample — integrate gateway to collect real payments.</p>
+    </form>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="{% static 'js/menclasses.js' %}"></script>
+</body>
+</html>
